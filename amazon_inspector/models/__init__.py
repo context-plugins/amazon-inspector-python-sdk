@@ -1,0 +1,1787 @@
+from . import enums
+from .access_denied_exception import AccessDeniedException, AccessDeniedExceptionDict
+from .access_denied_exception_error import AccessDeniedExceptionError, AccessDeniedExceptionErrorDict
+from .account import Account, AccountDict
+from .account_aggregation import AccountAggregation, AccountAggregationDict
+from .account_aggregation_response import AccountAggregationResponse, AccountAggregationResponseDict
+from .account_state import AccountState, AccountStateDict
+from .accountpermissions_list_request import AccountpermissionsListRequest, AccountpermissionsListRequestDict
+from .add_attributes_to_findings_request import AddAttributesToFindingsRequest, AddAttributesToFindingsRequestDict
+from .add_attributes_to_findings_response import AddAttributesToFindingsResponse, AddAttributesToFindingsResponseDict
+from .agent_already_running_assessment import AgentAlreadyRunningAssessment, AgentAlreadyRunningAssessmentDict
+from .agent_filter import AgentFilter, AgentFilterDict
+from .agent_preview import AgentPreview, AgentPreviewDict
+from .agents_already_running_assessment_exception import (
+    AgentsAlreadyRunningAssessmentException,
+    AgentsAlreadyRunningAssessmentExceptionDict,
+)
+from .agents_already_running_assessment_exception_error import (
+    AgentsAlreadyRunningAssessmentExceptionError,
+    AgentsAlreadyRunningAssessmentExceptionErrorDict,
+)
+from .aggregation_request import AggregationRequest, AggregationRequestDict
+from .aggregation_response import AggregationResponse, AggregationResponseDict
+from .ami_aggregation import AmiAggregation, AmiAggregationDict
+from .ami_aggregation_response import AmiAggregationResponse, AmiAggregationResponseDict
+from .ami_configuration import AmiConfiguration, AmiConfigurationDict
+from .ami_configuration_state import AmiConfigurationState, AmiConfigurationStateDict
+from .ami_scan_mode_configuration import AmiScanModeConfiguration, AmiScanModeConfigurationDict
+from .ami_tag_filter import AmiTagFilter, AmiTagFilterDict
+from .assessment_run import AssessmentRun, AssessmentRunDict
+from .assessment_run_agent import AssessmentRunAgent, AssessmentRunAgentDict
+from .assessment_run_filter import AssessmentRunFilter, AssessmentRunFilterDict
+from .assessment_run_in_progress_exception import AssessmentRunInProgressException, AssessmentRunInProgressExceptionDict
+from .assessment_run_in_progress_exception_error import (
+    AssessmentRunInProgressExceptionError,
+    AssessmentRunInProgressExceptionErrorDict,
+)
+from .assessment_run_notification import AssessmentRunNotification, AssessmentRunNotificationDict
+from .assessment_run_state_change import AssessmentRunStateChange, AssessmentRunStateChangeDict
+from .assessment_target import AssessmentTarget, AssessmentTargetDict
+from .assessment_target_filter import AssessmentTargetFilter, AssessmentTargetFilterDict
+from .assessment_template import AssessmentTemplate, AssessmentTemplateDict
+from .assessment_template_filter import AssessmentTemplateFilter, AssessmentTemplateFilterDict
+from .asset_attributes import AssetAttributes, AssetAttributesDict
+from .associate_configuration_request import AssociateConfigurationRequest, AssociateConfigurationRequestDict
+from .associate_member_response import AssociateMemberResponse, AssociateMemberResponseDict
+from .atig_data import AtigData, AtigDataDict
+from .attribute import Attribute, AttributeDict
+from .auto_enable import AutoEnable, AutoEnableDict
+from .aws_config_connector_arn_filter import AwsConfigConnectorArnFilter, AwsConfigConnectorArnFilterDict
+from .aws_ec2_instance_details import AwsEc2InstanceDetails, AwsEc2InstanceDetailsDict
+from .aws_ecr_container_aggregation import AwsEcrContainerAggregation, AwsEcrContainerAggregationDict
+from .aws_ecr_container_aggregation_response import (
+    AwsEcrContainerAggregationResponse,
+    AwsEcrContainerAggregationResponseDict,
+)
+from .aws_ecr_container_image_details import AwsEcrContainerImageDetails, AwsEcrContainerImageDetailsDict
+from .aws_ecs_metadata_details import AwsEcsMetadataDetails, AwsEcsMetadataDetailsDict
+from .aws_eks_metadata_details import AwsEksMetadataDetails, AwsEksMetadataDetailsDict
+from .aws_eks_workload_info import AwsEksWorkloadInfo, AwsEksWorkloadInfoDict
+from .aws_lambda_function_details import AwsLambdaFunctionDetails, AwsLambdaFunctionDetailsDict
+from .azure_provider_detail_create import AzureProviderDetailCreate, AzureProviderDetailCreateDict
+from .azure_provider_detail_update import AzureProviderDetailUpdate, AzureProviderDetailUpdateDict
+from .azure_scope_configuration import AzureScopeConfiguration, AzureScopeConfigurationDict
+from .azure_scope_configuration_input import AzureScopeConfigurationInput, AzureScopeConfigurationInputDict
+from .bad_request_exception import BadRequestException, BadRequestExceptionDict
+from .bad_request_exception_error import BadRequestExceptionError, BadRequestExceptionErrorDict
+from .batch_associate_code_security_scan_configuration_response import (
+    BatchAssociateCodeSecurityScanConfigurationResponse,
+    BatchAssociateCodeSecurityScanConfigurationResponseDict,
+)
+from .batch_disassociate_code_security_scan_configuration_response import (
+    BatchDisassociateCodeSecurityScanConfigurationResponse,
+    BatchDisassociateCodeSecurityScanConfigurationResponseDict,
+)
+from .batch_get_account_status_response import BatchGetAccountStatusResponse, BatchGetAccountStatusResponseDict
+from .batch_get_code_snippet_response import BatchGetCodeSnippetResponse, BatchGetCodeSnippetResponseDict
+from .batch_get_finding_details_response import BatchGetFindingDetailsResponse, BatchGetFindingDetailsResponseDict
+from .batch_get_free_trial_info_response import BatchGetFreeTrialInfoResponse, BatchGetFreeTrialInfoResponseDict
+from .batch_get_member_ec2_deep_inspection_status_response import (
+    BatchGetMemberEc2DeepInspectionStatusResponse,
+    BatchGetMemberEc2DeepInspectionStatusResponseDict,
+)
+from .batch_update_member_ec2_deep_inspection_status_response import (
+    BatchUpdateMemberEc2DeepInspectionStatusResponse,
+    BatchUpdateMemberEc2DeepInspectionStatusResponseDict,
+)
+from .cancel_findings_report_response import CancelFindingsReportResponse, CancelFindingsReportResponseDict
+from .cancel_sbom_export_response import CancelSbomExportResponse, CancelSbomExportResponseDict
+from .cis_check_aggregation import CisCheckAggregation, CisCheckAggregationDict
+from .cis_date_filter import CisDateFilter, CisDateFilterDict
+from .cis_finding_status_filter import CisFindingStatusFilter, CisFindingStatusFilterDict
+from .cis_number_filter import CisNumberFilter, CisNumberFilterDict
+from .cis_result_status_filter import CisResultStatusFilter, CisResultStatusFilterDict
+from .cis_scan import CisScan, CisScanDict
+from .cis_scan_configuration import CisScanConfiguration, CisScanConfigurationDict
+from .cis_scan_configuration_create_request import (
+    CisScanConfigurationCreateRequest,
+    CisScanConfigurationCreateRequestDict,
+)
+from .cis_scan_configuration_list_request import CisScanConfigurationListRequest, CisScanConfigurationListRequestDict
+from .cis_scan_configuration_update_request import (
+    CisScanConfigurationUpdateRequest,
+    CisScanConfigurationUpdateRequestDict,
+)
+from .cis_scan_list_request import CisScanListRequest, CisScanListRequestDict
+from .cis_scan_report_get_request import CisScanReportGetRequest, CisScanReportGetRequestDict
+from .cis_scan_result_check_list_request import CisScanResultCheckListRequest, CisScanResultCheckListRequestDict
+from .cis_scan_result_details import CisScanResultDetails, CisScanResultDetailsDict
+from .cis_scan_result_details_filter_criteria import (
+    CisScanResultDetailsFilterCriteria,
+    CisScanResultDetailsFilterCriteriaDict,
+)
+from .cis_scan_result_details_get_request import CisScanResultDetailsGetRequest, CisScanResultDetailsGetRequestDict
+from .cis_scan_result_resource_list_request import (
+    CisScanResultResourceListRequest,
+    CisScanResultResourceListRequestDict,
+)
+from .cis_scan_results_aggregated_by_checks_filter_criteria import (
+    CisScanResultsAggregatedByChecksFilterCriteria,
+    CisScanResultsAggregatedByChecksFilterCriteriaDict,
+)
+from .cis_scan_results_aggregated_by_target_resource_filter_criteria import (
+    CisScanResultsAggregatedByTargetResourceFilterCriteria,
+    CisScanResultsAggregatedByTargetResourceFilterCriteriaDict,
+)
+from .cis_scan_status_filter import CisScanStatusFilter, CisScanStatusFilterDict
+from .cis_security_level_filter import CisSecurityLevelFilter, CisSecurityLevelFilterDict
+from .cis_session_message import CisSessionMessage, CisSessionMessageDict
+from .cis_string_filter import CisStringFilter, CisStringFilterDict
+from .cis_target_resource_aggregation import CisTargetResourceAggregation, CisTargetResourceAggregationDict
+from .cis_target_status_filter import CisTargetStatusFilter, CisTargetStatusFilterDict
+from .cis_target_status_reason_filter import CisTargetStatusReasonFilter, CisTargetStatusReasonFilterDict
+from .cis_targets import CisTargets, CisTargetsDict
+from .cisa_data import CisaData, CisaDataDict
+from .cissession_health_send_request import CissessionHealthSendRequest, CissessionHealthSendRequestDict
+from .cissession_start_request import CissessionStartRequest, CissessionStartRequestDict
+from .cissession_stop_request import CissessionStopRequest, CissessionStopRequestDict
+from .cissession_telemetry_send_request import CissessionTelemetrySendRequest, CissessionTelemetrySendRequestDict
+from .cluster_details import ClusterDetails, ClusterDetailsDict
+from .cluster_for_image_filter_criteria import ClusterForImageFilterCriteria, ClusterForImageFilterCriteriaDict
+from .cluster_get_request import ClusterGetRequest, ClusterGetRequestDict
+from .cluster_information import ClusterInformation, ClusterInformationDict
+from .cluster_metadata import ClusterMetadata, ClusterMetadataDict
+from .code_file_path import CodeFilePath, CodeFilePathDict
+from .code_line import CodeLine, CodeLineDict
+from .code_repository_aggregation import CodeRepositoryAggregation, CodeRepositoryAggregationDict
+from .code_repository_aggregation_response import (
+    CodeRepositoryAggregationResponse,
+    CodeRepositoryAggregationResponseDict,
+)
+from .code_repository_details import CodeRepositoryDetails, CodeRepositoryDetailsDict
+from .code_repository_metadata import CodeRepositoryMetadata, CodeRepositoryMetadataDict
+from .code_repository_on_demand_scan import CodeRepositoryOnDemandScan, CodeRepositoryOnDemandScanDict
+from .code_security_integration_summary import CodeSecurityIntegrationSummary, CodeSecurityIntegrationSummaryDict
+from .code_security_resource import CodeSecurityResource, CodeSecurityResourceDict
+from .code_security_scan_configuration import CodeSecurityScanConfiguration, CodeSecurityScanConfigurationDict
+from .code_security_scan_configuration_association_summary import (
+    CodeSecurityScanConfigurationAssociationSummary,
+    CodeSecurityScanConfigurationAssociationSummaryDict,
+)
+from .code_security_scan_configuration_summary import (
+    CodeSecurityScanConfigurationSummary,
+    CodeSecurityScanConfigurationSummaryDict,
+)
+from .code_snippet_error import CodeSnippetError, CodeSnippetErrorDict
+from .code_snippet_result import CodeSnippetResult, CodeSnippetResultDict
+from .code_vulnerability_details import CodeVulnerabilityDetails, CodeVulnerabilityDetailsDict
+from .codesecurity_integration_create_request import (
+    CodesecurityIntegrationCreateRequest,
+    CodesecurityIntegrationCreateRequestDict,
+)
+from .codesecurity_integration_delete_request import (
+    CodesecurityIntegrationDeleteRequest,
+    CodesecurityIntegrationDeleteRequestDict,
+)
+from .codesecurity_integration_get_request import (
+    CodesecurityIntegrationGetRequest,
+    CodesecurityIntegrationGetRequestDict,
+)
+from .codesecurity_integration_update_request import (
+    CodesecurityIntegrationUpdateRequest,
+    CodesecurityIntegrationUpdateRequestDict,
+)
+from .codesecurity_scan_configuration_associations_list_request import (
+    CodesecurityScanConfigurationAssociationsListRequest,
+    CodesecurityScanConfigurationAssociationsListRequestDict,
+)
+from .codesecurity_scan_configuration_batch_associate_request import (
+    CodesecurityScanConfigurationBatchAssociateRequest,
+    CodesecurityScanConfigurationBatchAssociateRequestDict,
+)
+from .codesecurity_scan_configuration_batch_disassociate_request import (
+    CodesecurityScanConfigurationBatchDisassociateRequest,
+    CodesecurityScanConfigurationBatchDisassociateRequestDict,
+)
+from .codesecurity_scan_configuration_create_request import (
+    CodesecurityScanConfigurationCreateRequest,
+    CodesecurityScanConfigurationCreateRequestDict,
+)
+from .codesecurity_scan_configuration_delete_request import (
+    CodesecurityScanConfigurationDeleteRequest,
+    CodesecurityScanConfigurationDeleteRequestDict,
+)
+from .codesecurity_scan_configuration_get_request import (
+    CodesecurityScanConfigurationGetRequest,
+    CodesecurityScanConfigurationGetRequestDict,
+)
+from .codesecurity_scan_configuration_update_request import (
+    CodesecurityScanConfigurationUpdateRequest,
+    CodesecurityScanConfigurationUpdateRequestDict,
+)
+from .codesecurity_scan_get_request import CodesecurityScanGetRequest, CodesecurityScanGetRequestDict
+from .codesecurity_scan_start_request import CodesecurityScanStartRequest, CodesecurityScanStartRequestDict
+from .codesnippet_batchget_request import CodesnippetBatchgetRequest, CodesnippetBatchgetRequestDict
+from .compute_platform import ComputePlatform, ComputePlatformDict
+from .configuration_get_request import ConfigurationGetRequest, ConfigurationGetRequestDict
+from .configuration_update_request import ConfigurationUpdateRequest, ConfigurationUpdateRequestDict
+from .conflict_exception import ConflictException, ConflictExceptionDict
+from .conflict_exception_error import ConflictExceptionError, ConflictExceptionErrorDict
+from .connector import Connector, ConnectorDict
+from .connector_arn_filter import ConnectorArnFilter, ConnectorArnFilterDict
+from .connector_container_image_scan_configuration import (
+    ConnectorContainerImageScanConfiguration,
+    ConnectorContainerImageScanConfigurationDict,
+)
+from .connector_create_request import ConnectorCreateRequest, ConnectorCreateRequestDict
+from .connector_delete_request import ConnectorDeleteRequest, ConnectorDeleteRequestDict
+from .connector_filter_criteria import ConnectorFilterCriteria, ConnectorFilterCriteriaDict
+from .connector_health import ConnectorHealth, ConnectorHealthDict
+from .connector_list_request import ConnectorListRequest, ConnectorListRequestDict
+from .connector_scan_configuration import ConnectorScanConfiguration, ConnectorScanConfigurationDict
+from .connector_scan_configuration_item import ConnectorScanConfigurationItem, ConnectorScanConfigurationItemDict
+from .connector_type_filter import ConnectorTypeFilter, ConnectorTypeFilterDict
+from .connector_update_request import ConnectorUpdateRequest, ConnectorUpdateRequestDict
+from .connectorscanconfiguration_update_request import (
+    ConnectorscanconfigurationUpdateRequest,
+    ConnectorscanconfigurationUpdateRequestDict,
+)
+from .connectorscanconfigurations_list_request import (
+    ConnectorscanconfigurationsListRequest,
+    ConnectorscanconfigurationsListRequestDict,
+)
+from .container_image_aggregation import ContainerImageAggregation, ContainerImageAggregationDict
+from .container_image_aggregation_response import (
+    ContainerImageAggregationResponse,
+    ContainerImageAggregationResponseDict,
+)
+from .container_image_metadata import ContainerImageMetadata, ContainerImageMetadataDict
+from .container_registry_metadata import ContainerRegistryMetadata, ContainerRegistryMetadataDict
+from .container_repository_metadata import ContainerRepositoryMetadata, ContainerRepositoryMetadataDict
+from .continuous_integration_scan_configuration import (
+    ContinuousIntegrationScanConfiguration,
+    ContinuousIntegrationScanConfigurationDict,
+)
+from .counts import Counts, CountsDict
+from .coverage_date_filter import CoverageDateFilter, CoverageDateFilterDict
+from .coverage_filter_criteria import CoverageFilterCriteria, CoverageFilterCriteriaDict
+from .coverage_list_request import CoverageListRequest, CoverageListRequestDict
+from .coverage_map_filter import CoverageMapFilter, CoverageMapFilterDict
+from .coverage_number_filter import CoverageNumberFilter, CoverageNumberFilterDict
+from .coverage_statistics_list_request import CoverageStatisticsListRequest, CoverageStatisticsListRequestDict
+from .coverage_string_filter import CoverageStringFilter, CoverageStringFilterDict
+from .covered_resource import CoveredResource, CoveredResourceDict
+from .create_assessment_target_request import CreateAssessmentTargetRequest, CreateAssessmentTargetRequestDict
+from .create_assessment_target_response import CreateAssessmentTargetResponse, CreateAssessmentTargetResponseDict
+from .create_assessment_template_request import CreateAssessmentTemplateRequest, CreateAssessmentTemplateRequestDict
+from .create_assessment_template_response import CreateAssessmentTemplateResponse, CreateAssessmentTemplateResponseDict
+from .create_cis_scan_configuration_response import (
+    CreateCisScanConfigurationResponse,
+    CreateCisScanConfigurationResponseDict,
+)
+from .create_cis_targets import CreateCisTargets, CreateCisTargetsDict
+from .create_code_security_integration_response import (
+    CreateCodeSecurityIntegrationResponse,
+    CreateCodeSecurityIntegrationResponseDict,
+)
+from .create_code_security_scan_configuration_response import (
+    CreateCodeSecurityScanConfigurationResponse,
+    CreateCodeSecurityScanConfigurationResponseDict,
+)
+from .create_connector_response import CreateConnectorResponse, CreateConnectorResponseDict
+from .create_exclusions_preview_request import CreateExclusionsPreviewRequest, CreateExclusionsPreviewRequestDict
+from .create_exclusions_preview_response import CreateExclusionsPreviewResponse, CreateExclusionsPreviewResponseDict
+from .create_filter_response import CreateFilterResponse, CreateFilterResponseDict
+from .create_findings_report_response import CreateFindingsReportResponse, CreateFindingsReportResponseDict
+from .create_git_lab_self_managed_integration_detail import (
+    CreateGitLabSelfManagedIntegrationDetail,
+    CreateGitLabSelfManagedIntegrationDetailDict,
+)
+from .create_integration_detail import CreateIntegrationDetail, CreateIntegrationDetailDict
+from .create_resource_group_request import CreateResourceGroupRequest, CreateResourceGroupRequestDict
+from .create_resource_group_response import CreateResourceGroupResponse, CreateResourceGroupResponseDict
+from .create_sbom_export_response import CreateSbomExportResponse, CreateSbomExportResponseDict
+from .cvss2 import Cvss2, Cvss2Dict
+from .cvss3 import Cvss3, Cvss3Dict
+from .cvss4 import Cvss4, Cvss4Dict
+from .cvss_score import CvssScore, CvssScoreDict
+from .cvss_score_adjustment import CvssScoreAdjustment, CvssScoreAdjustmentDict
+from .cvss_score_details import CvssScoreDetails, CvssScoreDetailsDict
+from .daily_schedule import DailySchedule, DailyScheduleDict
+from .date_filter import DateFilter, DateFilterDict
+from .delegated_admin import DelegatedAdmin, DelegatedAdminDict
+from .delegated_admin_account import DelegatedAdminAccount, DelegatedAdminAccountDict
+from .delegatedadminaccounts_disable_request import (
+    DelegatedadminaccountsDisableRequest,
+    DelegatedadminaccountsDisableRequestDict,
+)
+from .delegatedadminaccounts_enable_request import (
+    DelegatedadminaccountsEnableRequest,
+    DelegatedadminaccountsEnableRequestDict,
+)
+from .delegatedadminaccounts_list_request import (
+    DelegatedadminaccountsListRequest,
+    DelegatedadminaccountsListRequestDict,
+)
+from .delete_assessment_run_request import DeleteAssessmentRunRequest, DeleteAssessmentRunRequestDict
+from .delete_assessment_target_request import DeleteAssessmentTargetRequest, DeleteAssessmentTargetRequestDict
+from .delete_assessment_template_request import DeleteAssessmentTemplateRequest, DeleteAssessmentTemplateRequestDict
+from .delete_cis_scan_configuration_response import (
+    DeleteCisScanConfigurationResponse,
+    DeleteCisScanConfigurationResponseDict,
+)
+from .delete_code_security_integration_response import (
+    DeleteCodeSecurityIntegrationResponse,
+    DeleteCodeSecurityIntegrationResponseDict,
+)
+from .delete_code_security_scan_configuration_response import (
+    DeleteCodeSecurityScanConfigurationResponse,
+    DeleteCodeSecurityScanConfigurationResponseDict,
+)
+from .delete_filter_response import DeleteFilterResponse, DeleteFilterResponseDict
+from .describe_assessment_runs_request import DescribeAssessmentRunsRequest, DescribeAssessmentRunsRequestDict
+from .describe_assessment_runs_response import DescribeAssessmentRunsResponse, DescribeAssessmentRunsResponseDict
+from .describe_assessment_targets_request import DescribeAssessmentTargetsRequest, DescribeAssessmentTargetsRequestDict
+from .describe_assessment_targets_response import (
+    DescribeAssessmentTargetsResponse,
+    DescribeAssessmentTargetsResponseDict,
+)
+from .describe_assessment_templates_request import (
+    DescribeAssessmentTemplatesRequest,
+    DescribeAssessmentTemplatesRequestDict,
+)
+from .describe_assessment_templates_response import (
+    DescribeAssessmentTemplatesResponse,
+    DescribeAssessmentTemplatesResponseDict,
+)
+from .describe_cross_account_access_role_response import (
+    DescribeCrossAccountAccessRoleResponse,
+    DescribeCrossAccountAccessRoleResponseDict,
+)
+from .describe_exclusions_request import DescribeExclusionsRequest, DescribeExclusionsRequestDict
+from .describe_exclusions_response import DescribeExclusionsResponse, DescribeExclusionsResponseDict
+from .describe_findings_request import DescribeFindingsRequest, DescribeFindingsRequestDict
+from .describe_findings_response import DescribeFindingsResponse, DescribeFindingsResponseDict
+from .describe_organization_configuration_response import (
+    DescribeOrganizationConfigurationResponse,
+    DescribeOrganizationConfigurationResponseDict,
+)
+from .describe_resource_groups_request import DescribeResourceGroupsRequest, DescribeResourceGroupsRequestDict
+from .describe_resource_groups_response import DescribeResourceGroupsResponse, DescribeResourceGroupsResponseDict
+from .describe_rules_packages_request import DescribeRulesPackagesRequest, DescribeRulesPackagesRequestDict
+from .describe_rules_packages_response import DescribeRulesPackagesResponse, DescribeRulesPackagesResponseDict
+from .destination import Destination, DestinationDict
+from .disable_delegated_admin_account_response import (
+    DisableDelegatedAdminAccountResponse,
+    DisableDelegatedAdminAccountResponseDict,
+)
+from .disable_request import DisableRequest, DisableRequestDict
+from .disable_response import DisableResponse, DisableResponseDict
+from .disassociate_configuration_request import DisassociateConfigurationRequest, DisassociateConfigurationRequestDict
+from .disassociate_member_response import DisassociateMemberResponse, DisassociateMemberResponseDict
+from .duration_range import DurationRange, DurationRangeDict
+from .ec2_configuration import Ec2Configuration, Ec2ConfigurationDict
+from .ec2_configuration_state import Ec2ConfigurationState, Ec2ConfigurationStateDict
+from .ec2_deepinspectionconfiguration_org_update_request import (
+    Ec2DeepinspectionconfigurationOrgUpdateRequest,
+    Ec2DeepinspectionconfigurationOrgUpdateRequestDict,
+)
+from .ec2_deepinspectionconfiguration_update_request import (
+    Ec2DeepinspectionconfigurationUpdateRequest,
+    Ec2DeepinspectionconfigurationUpdateRequestDict,
+)
+from .ec2_deepinspectionstatus_member_batch_get_request import (
+    Ec2DeepinspectionstatusMemberBatchGetRequest,
+    Ec2DeepinspectionstatusMemberBatchGetRequestDict,
+)
+from .ec2_deepinspectionstatus_member_batch_update_request import (
+    Ec2DeepinspectionstatusMemberBatchUpdateRequest,
+    Ec2DeepinspectionstatusMemberBatchUpdateRequestDict,
+)
+from .ec2_instance_aggregation import Ec2InstanceAggregation, Ec2InstanceAggregationDict
+from .ec2_instance_aggregation_response import Ec2InstanceAggregationResponse, Ec2InstanceAggregationResponseDict
+from .ec2_metadata import Ec2Metadata, Ec2MetadataDict
+from .ec2_scan_mode_state import Ec2ScanModeState, Ec2ScanModeStateDict
+from .ecr_configuration import EcrConfiguration, EcrConfigurationDict
+from .ecr_configuration_state import EcrConfigurationState, EcrConfigurationStateDict
+from .ecr_container_image_metadata import EcrContainerImageMetadata, EcrContainerImageMetadataDict
+from .ecr_repository_metadata import EcrRepositoryMetadata, EcrRepositoryMetadataDict
+from .ecr_rescan_duration_state import EcrRescanDurationState, EcrRescanDurationStateDict
+from .enable_delegated_admin_account_response import (
+    EnableDelegatedAdminAccountResponse,
+    EnableDelegatedAdminAccountResponseDict,
+)
+from .enable_request import EnableRequest, EnableRequestDict
+from .enable_response import EnableResponse, EnableResponseDict
+from .encryptionkey_reset_request import EncryptionkeyResetRequest, EncryptionkeyResetRequestDict
+from .encryptionkey_update_request import EncryptionkeyUpdateRequest, EncryptionkeyUpdateRequestDict
+from .epss import Epss, EpssDict
+from .epss_details import EpssDetails, EpssDetailsDict
+from .event_subscription import EventSubscription, EventSubscriptionDict
+from .evidence import Evidence, EvidenceDict
+from .exclusion import Exclusion, ExclusionDict
+from .exclusion_preview import ExclusionPreview, ExclusionPreviewDict
+from .exploit_observed import ExploitObserved, ExploitObservedDict
+from .exploitability_details import ExploitabilityDetails, ExploitabilityDetailsDict
+from .failed_account import FailedAccount, FailedAccountDict
+from .failed_association_result import FailedAssociationResult, FailedAssociationResultDict
+from .failed_item_details import FailedItemDetails, FailedItemDetailsDict
+from .failed_member_account_ec2_deep_inspection_status_state import (
+    FailedMemberAccountEc2DeepInspectionStatusState,
+    FailedMemberAccountEc2DeepInspectionStatusStateDict,
+)
+from .filter import Filter, FilterDict
+from .filter_criteria import FilterCriteria, FilterCriteriaDict
+from .filters_create_request import FiltersCreateRequest, FiltersCreateRequestDict
+from .filters_delete_request import FiltersDeleteRequest, FiltersDeleteRequestDict
+from .filters_list_request import FiltersListRequest, FiltersListRequestDict
+from .filters_update_request import FiltersUpdateRequest, FiltersUpdateRequestDict
+from .finding import Finding, FindingDict
+from .finding_detail import FindingDetail, FindingDetailDict
+from .finding_details_error import FindingDetailsError, FindingDetailsErrorDict
+from .finding_filter import FindingFilter, FindingFilterDict
+from .finding_type_aggregation import FindingTypeAggregation, FindingTypeAggregationDict
+from .finding_type_aggregation_response import FindingTypeAggregationResponse, FindingTypeAggregationResponseDict
+from .findings_aggregation_list_request import FindingsAggregationListRequest, FindingsAggregationListRequestDict
+from .findings_details_batch_get_request import FindingsDetailsBatchGetRequest, FindingsDetailsBatchGetRequestDict
+from .findings_list_request import FindingsListRequest, FindingsListRequestDict
+from .free_trial_account_info import FreeTrialAccountInfo, FreeTrialAccountInfoDict
+from .free_trial_info import FreeTrialInfo, FreeTrialInfoDict
+from .free_trial_info_error import FreeTrialInfoError, FreeTrialInfoErrorDict
+from .freetrialinfo_batchget_request import FreetrialinfoBatchgetRequest, FreetrialinfoBatchgetRequestDict
+from .get_assessment_report_request import GetAssessmentReportRequest, GetAssessmentReportRequestDict
+from .get_assessment_report_response import GetAssessmentReportResponse, GetAssessmentReportResponseDict
+from .get_cis_scan_report_response import GetCisScanReportResponse, GetCisScanReportResponseDict
+from .get_cis_scan_result_details_response import GetCisScanResultDetailsResponse, GetCisScanResultDetailsResponseDict
+from .get_clusters_for_image_response import GetClustersForImageResponse, GetClustersForImageResponseDict
+from .get_code_security_integration_response import (
+    GetCodeSecurityIntegrationResponse,
+    GetCodeSecurityIntegrationResponseDict,
+)
+from .get_code_security_scan_configuration_response import (
+    GetCodeSecurityScanConfigurationResponse,
+    GetCodeSecurityScanConfigurationResponseDict,
+)
+from .get_code_security_scan_response import GetCodeSecurityScanResponse, GetCodeSecurityScanResponseDict
+from .get_configuration_response import GetConfigurationResponse, GetConfigurationResponseDict
+from .get_delegated_admin_account_response import GetDelegatedAdminAccountResponse, GetDelegatedAdminAccountResponseDict
+from .get_ec2_deep_inspection_configuration_response import (
+    GetEc2DeepInspectionConfigurationResponse,
+    GetEc2DeepInspectionConfigurationResponseDict,
+)
+from .get_encryption_key_response import GetEncryptionKeyResponse, GetEncryptionKeyResponseDict
+from .get_exclusions_preview_request import GetExclusionsPreviewRequest, GetExclusionsPreviewRequestDict
+from .get_exclusions_preview_response import GetExclusionsPreviewResponse, GetExclusionsPreviewResponseDict
+from .get_findings_report_status_response import GetFindingsReportStatusResponse, GetFindingsReportStatusResponseDict
+from .get_member_response import GetMemberResponse, GetMemberResponseDict
+from .get_on_demand_scan_status_response import GetOnDemandScanStatusResponse, GetOnDemandScanStatusResponseDict
+from .get_sbom_export_response import GetSbomExportResponse, GetSbomExportResponseDict
+from .get_telemetry_metadata_request import GetTelemetryMetadataRequest, GetTelemetryMetadataRequestDict
+from .get_telemetry_metadata_response import GetTelemetryMetadataResponse, GetTelemetryMetadataResponseDict
+from .image import Image, ImageDict
+from .image_layer_aggregation import ImageLayerAggregation, ImageLayerAggregationDict
+from .image_layer_aggregation_response import ImageLayerAggregationResponse, ImageLayerAggregationResponseDict
+from .inspector_access_denied_exception import InspectorAccessDeniedException, InspectorAccessDeniedExceptionDict
+from .inspector_access_denied_exception_error import (
+    InspectorAccessDeniedExceptionError,
+    InspectorAccessDeniedExceptionErrorDict,
+)
+from .inspector_finding import InspectorFinding, InspectorFindingDict
+from .inspector_list_findings_response import InspectorListFindingsResponse, InspectorListFindingsResponseDict
+from .inspector_list_tags_for_resource_response import (
+    InspectorListTagsForResourceResponse,
+    InspectorListTagsForResourceResponseDict,
+)
+from .inspector_scan_internal_server_exception import (
+    InspectorScanInternalServerException,
+    InspectorScanInternalServerExceptionDict,
+)
+from .inspector_scan_internal_server_exception_error import (
+    InspectorScanInternalServerExceptionError,
+    InspectorScanInternalServerExceptionErrorDict,
+)
+from .inspector_scan_validation_exception import InspectorScanValidationException, InspectorScanValidationExceptionDict
+from .inspector_scan_validation_exception_error import (
+    InspectorScanValidationExceptionError,
+    InspectorScanValidationExceptionErrorDict,
+)
+from .inspector_score_details import InspectorScoreDetails, InspectorScoreDetailsDict
+from .inspector_service_attributes import InspectorServiceAttributes, InspectorServiceAttributesDict
+from .internal_exception import InternalException, InternalExceptionDict
+from .internal_exception_error import InternalExceptionError, InternalExceptionErrorDict
+from .internal_server_exception import InternalServerException, InternalServerExceptionDict
+from .internal_server_exception_error import InternalServerExceptionError, InternalServerExceptionErrorDict
+from .invalid_cross_account_role_exception import InvalidCrossAccountRoleException, InvalidCrossAccountRoleExceptionDict
+from .invalid_cross_account_role_exception_error import (
+    InvalidCrossAccountRoleExceptionError,
+    InvalidCrossAccountRoleExceptionErrorDict,
+)
+from .invalid_input_exception import InvalidInputException, InvalidInputExceptionDict
+from .invalid_input_exception_error import InvalidInputExceptionError, InvalidInputExceptionErrorDict
+from .lambda_function_aggregation import LambdaFunctionAggregation, LambdaFunctionAggregationDict
+from .lambda_function_aggregation_response import (
+    LambdaFunctionAggregationResponse,
+    LambdaFunctionAggregationResponseDict,
+)
+from .lambda_function_metadata import LambdaFunctionMetadata, LambdaFunctionMetadataDict
+from .lambda_layer_aggregation import LambdaLayerAggregation, LambdaLayerAggregationDict
+from .lambda_layer_aggregation_response import LambdaLayerAggregationResponse, LambdaLayerAggregationResponseDict
+from .lambda_vpc_config import LambdaVpcConfig, LambdaVpcConfigDict
+from .list_account_permissions_response import ListAccountPermissionsResponse, ListAccountPermissionsResponseDict
+from .list_assessment_run_agents_request import ListAssessmentRunAgentsRequest, ListAssessmentRunAgentsRequestDict
+from .list_assessment_run_agents_response import ListAssessmentRunAgentsResponse, ListAssessmentRunAgentsResponseDict
+from .list_assessment_runs_request import ListAssessmentRunsRequest, ListAssessmentRunsRequestDict
+from .list_assessment_runs_response import ListAssessmentRunsResponse, ListAssessmentRunsResponseDict
+from .list_assessment_targets_request import ListAssessmentTargetsRequest, ListAssessmentTargetsRequestDict
+from .list_assessment_targets_response import ListAssessmentTargetsResponse, ListAssessmentTargetsResponseDict
+from .list_assessment_templates_request import ListAssessmentTemplatesRequest, ListAssessmentTemplatesRequestDict
+from .list_assessment_templates_response import ListAssessmentTemplatesResponse, ListAssessmentTemplatesResponseDict
+from .list_cis_scan_configurations_filter_criteria import (
+    ListCisScanConfigurationsFilterCriteria,
+    ListCisScanConfigurationsFilterCriteriaDict,
+)
+from .list_cis_scan_configurations_response import (
+    ListCisScanConfigurationsResponse,
+    ListCisScanConfigurationsResponseDict,
+)
+from .list_cis_scan_results_aggregated_by_checks_response import (
+    ListCisScanResultsAggregatedByChecksResponse,
+    ListCisScanResultsAggregatedByChecksResponseDict,
+)
+from .list_cis_scan_results_aggregated_by_target_resource_response import (
+    ListCisScanResultsAggregatedByTargetResourceResponse,
+    ListCisScanResultsAggregatedByTargetResourceResponseDict,
+)
+from .list_cis_scans_filter_criteria import ListCisScansFilterCriteria, ListCisScansFilterCriteriaDict
+from .list_cis_scans_response import ListCisScansResponse, ListCisScansResponseDict
+from .list_code_security_integrations_response import (
+    ListCodeSecurityIntegrationsResponse,
+    ListCodeSecurityIntegrationsResponseDict,
+)
+from .list_code_security_scan_configuration_associations_response import (
+    ListCodeSecurityScanConfigurationAssociationsResponse,
+    ListCodeSecurityScanConfigurationAssociationsResponseDict,
+)
+from .list_code_security_scan_configurations_response import (
+    ListCodeSecurityScanConfigurationsResponse,
+    ListCodeSecurityScanConfigurationsResponseDict,
+)
+from .list_connector_scan_configurations_response import (
+    ListConnectorScanConfigurationsResponse,
+    ListConnectorScanConfigurationsResponseDict,
+)
+from .list_connectors_response import ListConnectorsResponse, ListConnectorsResponseDict
+from .list_coverage_response import ListCoverageResponse, ListCoverageResponseDict
+from .list_coverage_statistics_response import ListCoverageStatisticsResponse, ListCoverageStatisticsResponseDict
+from .list_delegated_admin_accounts_response import (
+    ListDelegatedAdminAccountsResponse,
+    ListDelegatedAdminAccountsResponseDict,
+)
+from .list_event_subscriptions_request import ListEventSubscriptionsRequest, ListEventSubscriptionsRequestDict
+from .list_event_subscriptions_response import ListEventSubscriptionsResponse, ListEventSubscriptionsResponseDict
+from .list_exclusions_request import ListExclusionsRequest, ListExclusionsRequestDict
+from .list_exclusions_response import ListExclusionsResponse, ListExclusionsResponseDict
+from .list_filters_response import ListFiltersResponse, ListFiltersResponseDict
+from .list_finding_aggregations_response import ListFindingAggregationsResponse, ListFindingAggregationsResponseDict
+from .list_findings_request import ListFindingsRequest, ListFindingsRequestDict
+from .list_findings_response import ListFindingsResponse, ListFindingsResponseDict
+from .list_members_response import ListMembersResponse, ListMembersResponseDict
+from .list_on_demand_scans_response import ListOnDemandScansResponse, ListOnDemandScansResponseDict
+from .list_rules_packages_request import ListRulesPackagesRequest, ListRulesPackagesRequestDict
+from .list_rules_packages_response import ListRulesPackagesResponse, ListRulesPackagesResponseDict
+from .list_tags_for_resource_request import ListTagsForResourceRequest, ListTagsForResourceRequestDict
+from .list_tags_for_resource_response import ListTagsForResourceResponse, ListTagsForResourceResponseDict
+from .list_usage_totals_response import ListUsageTotalsResponse, ListUsageTotalsResponseDict
+from .machine_image_details import MachineImageDetails, MachineImageDetailsDict
+from .machine_image_metadata import MachineImageMetadata, MachineImageMetadataDict
+from .map_filter import MapFilter, MapFilterDict
+from .member import Member, MemberDict
+from .member_account_ec2_deep_inspection_status import (
+    MemberAccountEc2DeepInspectionStatus,
+    MemberAccountEc2DeepInspectionStatusDict,
+)
+from .member_account_ec2_deep_inspection_status_state import (
+    MemberAccountEc2DeepInspectionStatusState,
+    MemberAccountEc2DeepInspectionStatusStateDict,
+)
+from .members_associate_request import MembersAssociateRequest, MembersAssociateRequestDict
+from .members_disassociate_request import MembersDisassociateRequest, MembersDisassociateRequestDict
+from .members_get_request import MembersGetRequest, MembersGetRequestDict
+from .members_list_request import MembersListRequest, MembersListRequestDict
+from .monthly_schedule import MonthlySchedule, MonthlyScheduleDict
+from .network_interface import NetworkInterface, NetworkInterfaceDict
+from .network_path import NetworkPath, NetworkPathDict
+from .network_reachability_details import NetworkReachabilityDetails, NetworkReachabilityDetailsDict
+from .number_filter import NumberFilter, NumberFilterDict
+from .on_demand_scan import OnDemandScan, OnDemandScanDict
+from .ondemand_scan_request import OndemandScanRequest, OndemandScanRequestDict
+from .ondemand_scan_status_request import OndemandScanStatusRequest, OndemandScanStatusRequestDict
+from .ondemand_scans_request import OndemandScansRequest, OndemandScansRequestDict
+from .package_aggregation import PackageAggregation, PackageAggregationDict
+from .package_aggregation_response import PackageAggregationResponse, PackageAggregationResponseDict
+from .package_filter import PackageFilter, PackageFilterDict
+from .package_vulnerability_details import PackageVulnerabilityDetails, PackageVulnerabilityDetailsDict
+from .periodic_scan_configuration import PeriodicScanConfiguration, PeriodicScanConfigurationDict
+from .permission import Permission, PermissionDict
+from .port_range import PortRange, PortRangeDict
+from .port_range_filter import PortRangeFilter, PortRangeFilterDict
+from .preview_agents_request import PreviewAgentsRequest, PreviewAgentsRequestDict
+from .preview_agents_response import PreviewAgentsResponse, PreviewAgentsResponseDict
+from .private_ip import PrivateIp, PrivateIpDict
+from .project_code_security_scan_configuration import (
+    ProjectCodeSecurityScanConfiguration,
+    ProjectCodeSecurityScanConfigurationDict,
+)
+from .project_continuous_integration_scan_configuration import (
+    ProjectContinuousIntegrationScanConfiguration,
+    ProjectContinuousIntegrationScanConfigurationDict,
+)
+from .project_periodic_scan_configuration import ProjectPeriodicScanConfiguration, ProjectPeriodicScanConfigurationDict
+from .provider_detail_create import ProviderDetailCreate, ProviderDetailCreateDict
+from .provider_detail_update import ProviderDetailUpdate, ProviderDetailUpdateDict
+from .provider_filter import ProviderFilter, ProviderFilterDict
+from .recommendation import Recommendation, RecommendationDict
+from .register_cross_account_access_role_request import (
+    RegisterCrossAccountAccessRoleRequest,
+    RegisterCrossAccountAccessRoleRequestDict,
+)
+from .remediation import Remediation, RemediationDict
+from .remove_attributes_from_findings_request import (
+    RemoveAttributesFromFindingsRequest,
+    RemoveAttributesFromFindingsRequestDict,
+)
+from .remove_attributes_from_findings_response import (
+    RemoveAttributesFromFindingsResponse,
+    RemoveAttributesFromFindingsResponseDict,
+)
+from .reporting_cancel_request import ReportingCancelRequest, ReportingCancelRequestDict
+from .reporting_create_request import ReportingCreateRequest, ReportingCreateRequestDict
+from .reporting_status_get_request import ReportingStatusGetRequest, ReportingStatusGetRequestDict
+from .repository_aggregation import RepositoryAggregation, RepositoryAggregationDict
+from .repository_aggregation_response import RepositoryAggregationResponse, RepositoryAggregationResponseDict
+from .resource import Resource, ResourceDict
+from .resource_details import ResourceDetails, ResourceDetailsDict
+from .resource_filter_criteria import ResourceFilterCriteria, ResourceFilterCriteriaDict
+from .resource_group import ResourceGroup, ResourceGroupDict
+from .resource_group_tag import ResourceGroupTag, ResourceGroupTagDict
+from .resource_map_filter import ResourceMapFilter, ResourceMapFilterDict
+from .resource_not_found_exception import ResourceNotFoundException, ResourceNotFoundExceptionDict
+from .resource_not_found_exception_error import ResourceNotFoundExceptionError, ResourceNotFoundExceptionErrorDict
+from .resource_scan_metadata import ResourceScanMetadata, ResourceScanMetadataDict
+from .resource_state import ResourceState, ResourceStateDict
+from .resource_status import ResourceStatus, ResourceStatusDict
+from .resource_string_filter import ResourceStringFilter, ResourceStringFilterDict
+from .rules_package import RulesPackage, RulesPackageDict
+from .sbomexport_cancel_request import SbomexportCancelRequest, SbomexportCancelRequestDict
+from .sbomexport_create_request import SbomexportCreateRequest, SbomexportCreateRequestDict
+from .sbomexport_get_request import SbomexportGetRequest, SbomexportGetRequestDict
+from .scan_sbom_request import ScanSbomRequest, ScanSbomRequestDict
+from .scan_sbom_response import ScanSbomResponse, ScanSbomResponseDict
+from .scan_status import ScanStatus, ScanStatusDict
+from .schedule import Schedule, ScheduleDict
+from .scope import Scope, ScopeDict
+from .scope_configuration import ScopeConfiguration, ScopeConfigurationDict
+from .scope_configuration_input import ScopeConfigurationInput, ScopeConfigurationInputDict
+from .scope_settings import ScopeSettings, ScopeSettingsDict
+from .search_vulnerabilities_filter_criteria import (
+    SearchVulnerabilitiesFilterCriteria,
+    SearchVulnerabilitiesFilterCriteriaDict,
+)
+from .search_vulnerabilities_response import SearchVulnerabilitiesResponse, SearchVulnerabilitiesResponseDict
+from .security_group import SecurityGroup, SecurityGroupDict
+from .serverless_function import ServerlessFunction, ServerlessFunctionDict
+from .serverless_function_aggregation import ServerlessFunctionAggregation, ServerlessFunctionAggregationDict
+from .serverless_function_aggregation_response import (
+    ServerlessFunctionAggregationResponse,
+    ServerlessFunctionAggregationResponseDict,
+)
+from .serverless_function_metadata import ServerlessFunctionMetadata, ServerlessFunctionMetadataDict
+from .service_quota_exceeded_exception import ServiceQuotaExceededException, ServiceQuotaExceededExceptionDict
+from .service_quota_exceeded_exception_error import (
+    ServiceQuotaExceededExceptionError,
+    ServiceQuotaExceededExceptionErrorDict,
+)
+from .service_temporarily_unavailable_exception import (
+    ServiceTemporarilyUnavailableException,
+    ServiceTemporarilyUnavailableExceptionDict,
+)
+from .service_temporarily_unavailable_exception_error import (
+    ServiceTemporarilyUnavailableExceptionError,
+    ServiceTemporarilyUnavailableExceptionErrorDict,
+)
+from .set_tags_for_resource_request import SetTagsForResourceRequest, SetTagsForResourceRequestDict
+from .severity_counts import SeverityCounts, SeverityCountsDict
+from .sort_criteria import SortCriteria, SortCriteriaDict
+from .start_assessment_run_request import StartAssessmentRunRequest, StartAssessmentRunRequestDict
+from .start_assessment_run_response import StartAssessmentRunResponse, StartAssessmentRunResponseDict
+from .start_cis_session_message import StartCisSessionMessage, StartCisSessionMessageDict
+from .start_code_security_scan_response import StartCodeSecurityScanResponse, StartCodeSecurityScanResponseDict
+from .start_on_demand_scan_response import StartOnDemandScanResponse, StartOnDemandScanResponseDict
+from .state_inspector2_status_api import StateInspector2StatusApi, StateInspector2StatusApiDict
+from .status_batch_get_request import StatusBatchGetRequest, StatusBatchGetRequestDict
+from .status_counts import StatusCounts, StatusCountsDict
+from .step import Step, StepDict
+from .stop_assessment_run_request import StopAssessmentRunRequest, StopAssessmentRunRequestDict
+from .stop_cis_message_progress import StopCisMessageProgress, StopCisMessageProgressDict
+from .stop_cis_session_message import StopCisSessionMessage, StopCisSessionMessageDict
+from .string_filter import StringFilter, StringFilterDict
+from .subscribe_to_event_request import SubscribeToEventRequest, SubscribeToEventRequestDict
+from .subscription import Subscription, SubscriptionDict
+from .successful_association_result import SuccessfulAssociationResult, SuccessfulAssociationResultDict
+from .suggested_fix import SuggestedFix, SuggestedFixDict
+from .tag_filter import TagFilter, TagFilterDict
+from .tag_model import TagModel, TagModelDict
+from .tags_request import TagsRequest, TagsRequestDict
+from .telemetry_metadata import TelemetryMetadata, TelemetryMetadataDict
+from .throttling_exception import ThrottlingException, ThrottlingExceptionDict
+from .throttling_exception_error import ThrottlingExceptionError, ThrottlingExceptionErrorDict
+from .time import Time, TimeDict
+from .timestamp_range import TimestampRange, TimestampRangeDict
+from .title_aggregation import TitleAggregation, TitleAggregationDict
+from .title_aggregation_response import TitleAggregationResponse, TitleAggregationResponseDict
+from .unsubscribe_from_event_request import UnsubscribeFromEventRequest, UnsubscribeFromEventRequestDict
+from .update_assessment_target_request import UpdateAssessmentTargetRequest, UpdateAssessmentTargetRequestDict
+from .update_cis_scan_configuration_response import (
+    UpdateCisScanConfigurationResponse,
+    UpdateCisScanConfigurationResponseDict,
+)
+from .update_cis_targets import UpdateCisTargets, UpdateCisTargetsDict
+from .update_code_security_integration_response import (
+    UpdateCodeSecurityIntegrationResponse,
+    UpdateCodeSecurityIntegrationResponseDict,
+)
+from .update_code_security_scan_configuration_response import (
+    UpdateCodeSecurityScanConfigurationResponse,
+    UpdateCodeSecurityScanConfigurationResponseDict,
+)
+from .update_configuration_inheritance import UpdateConfigurationInheritance, UpdateConfigurationInheritanceDict
+from .update_connector_response import UpdateConnectorResponse, UpdateConnectorResponseDict
+from .update_ec2_deep_inspection_configuration_response import (
+    UpdateEc2DeepInspectionConfigurationResponse,
+    UpdateEc2DeepInspectionConfigurationResponseDict,
+)
+from .update_filter_response import UpdateFilterResponse, UpdateFilterResponseDict
+from .update_git_hub_integration_detail import UpdateGitHubIntegrationDetail, UpdateGitHubIntegrationDetailDict
+from .update_git_lab_self_managed_integration_detail import (
+    UpdateGitLabSelfManagedIntegrationDetail,
+    UpdateGitLabSelfManagedIntegrationDetailDict,
+)
+from .update_integration_details import UpdateIntegrationDetails, UpdateIntegrationDetailsDict
+from .update_organization_configuration_response import (
+    UpdateOrganizationConfigurationResponse,
+    UpdateOrganizationConfigurationResponseDict,
+)
+from .usage import Usage, UsageDict
+from .usage_list_request import UsageListRequest, UsageListRequestDict
+from .usage_total import UsageTotal, UsageTotalDict
+from .validation_exception import ValidationException, ValidationExceptionDict
+from .validation_exception_error import ValidationExceptionError, ValidationExceptionErrorDict
+from .validation_exception_field import ValidationExceptionField, ValidationExceptionFieldDict
+from .vm import Vm, VmDict
+from .vm_instance_aggregation import VmInstanceAggregation, VmInstanceAggregationDict
+from .vm_instance_aggregation_response import VmInstanceAggregationResponse, VmInstanceAggregationResponseDict
+from .vm_instance_metadata import VmInstanceMetadata, VmInstanceMetadataDict
+from .vm_scanner_state import VmScannerState, VmScannerStateDict
+from .vulnerabilities_search_request import VulnerabilitiesSearchRequest, VulnerabilitiesSearchRequestDict
+from .vulnerability import Vulnerability, VulnerabilityDict
+from .vulnerable_package import VulnerablePackage, VulnerablePackageDict
+from .weekly_schedule import WeeklySchedule, WeeklyScheduleDict
+
+__all__ = [
+    "enums",
+    "AccessDeniedException",
+    "AccessDeniedExceptionDict",
+    "AccessDeniedExceptionError",
+    "AccessDeniedExceptionErrorDict",
+    "Account",
+    "AccountAggregation",
+    "AccountAggregationDict",
+    "AccountAggregationResponse",
+    "AccountAggregationResponseDict",
+    "AccountDict",
+    "AccountState",
+    "AccountStateDict",
+    "AccountpermissionsListRequest",
+    "AccountpermissionsListRequestDict",
+    "AddAttributesToFindingsRequest",
+    "AddAttributesToFindingsRequestDict",
+    "AddAttributesToFindingsResponse",
+    "AddAttributesToFindingsResponseDict",
+    "AgentAlreadyRunningAssessment",
+    "AgentAlreadyRunningAssessmentDict",
+    "AgentFilter",
+    "AgentFilterDict",
+    "AgentPreview",
+    "AgentPreviewDict",
+    "AgentsAlreadyRunningAssessmentException",
+    "AgentsAlreadyRunningAssessmentExceptionDict",
+    "AgentsAlreadyRunningAssessmentExceptionError",
+    "AgentsAlreadyRunningAssessmentExceptionErrorDict",
+    "AggregationRequest",
+    "AggregationRequestDict",
+    "AggregationResponse",
+    "AggregationResponseDict",
+    "AmiAggregation",
+    "AmiAggregationDict",
+    "AmiAggregationResponse",
+    "AmiAggregationResponseDict",
+    "AmiConfiguration",
+    "AmiConfigurationDict",
+    "AmiConfigurationState",
+    "AmiConfigurationStateDict",
+    "AmiScanModeConfiguration",
+    "AmiScanModeConfigurationDict",
+    "AmiTagFilter",
+    "AmiTagFilterDict",
+    "AssessmentRun",
+    "AssessmentRunAgent",
+    "AssessmentRunAgentDict",
+    "AssessmentRunDict",
+    "AssessmentRunFilter",
+    "AssessmentRunFilterDict",
+    "AssessmentRunInProgressException",
+    "AssessmentRunInProgressExceptionDict",
+    "AssessmentRunInProgressExceptionError",
+    "AssessmentRunInProgressExceptionErrorDict",
+    "AssessmentRunNotification",
+    "AssessmentRunNotificationDict",
+    "AssessmentRunStateChange",
+    "AssessmentRunStateChangeDict",
+    "AssessmentTarget",
+    "AssessmentTargetDict",
+    "AssessmentTargetFilter",
+    "AssessmentTargetFilterDict",
+    "AssessmentTemplate",
+    "AssessmentTemplateDict",
+    "AssessmentTemplateFilter",
+    "AssessmentTemplateFilterDict",
+    "AssetAttributes",
+    "AssetAttributesDict",
+    "AssociateConfigurationRequest",
+    "AssociateConfigurationRequestDict",
+    "AssociateMemberResponse",
+    "AssociateMemberResponseDict",
+    "AtigData",
+    "AtigDataDict",
+    "Attribute",
+    "AttributeDict",
+    "AutoEnable",
+    "AutoEnableDict",
+    "AwsConfigConnectorArnFilter",
+    "AwsConfigConnectorArnFilterDict",
+    "AwsEc2InstanceDetails",
+    "AwsEc2InstanceDetailsDict",
+    "AwsEcrContainerAggregation",
+    "AwsEcrContainerAggregationDict",
+    "AwsEcrContainerAggregationResponse",
+    "AwsEcrContainerAggregationResponseDict",
+    "AwsEcrContainerImageDetails",
+    "AwsEcrContainerImageDetailsDict",
+    "AwsEcsMetadataDetails",
+    "AwsEcsMetadataDetailsDict",
+    "AwsEksMetadataDetails",
+    "AwsEksMetadataDetailsDict",
+    "AwsEksWorkloadInfo",
+    "AwsEksWorkloadInfoDict",
+    "AwsLambdaFunctionDetails",
+    "AwsLambdaFunctionDetailsDict",
+    "AzureProviderDetailCreate",
+    "AzureProviderDetailCreateDict",
+    "AzureProviderDetailUpdate",
+    "AzureProviderDetailUpdateDict",
+    "AzureScopeConfiguration",
+    "AzureScopeConfigurationDict",
+    "AzureScopeConfigurationInput",
+    "AzureScopeConfigurationInputDict",
+    "BadRequestException",
+    "BadRequestExceptionDict",
+    "BadRequestExceptionError",
+    "BadRequestExceptionErrorDict",
+    "BatchAssociateCodeSecurityScanConfigurationResponse",
+    "BatchAssociateCodeSecurityScanConfigurationResponseDict",
+    "BatchDisassociateCodeSecurityScanConfigurationResponse",
+    "BatchDisassociateCodeSecurityScanConfigurationResponseDict",
+    "BatchGetAccountStatusResponse",
+    "BatchGetAccountStatusResponseDict",
+    "BatchGetCodeSnippetResponse",
+    "BatchGetCodeSnippetResponseDict",
+    "BatchGetFindingDetailsResponse",
+    "BatchGetFindingDetailsResponseDict",
+    "BatchGetFreeTrialInfoResponse",
+    "BatchGetFreeTrialInfoResponseDict",
+    "BatchGetMemberEc2DeepInspectionStatusResponse",
+    "BatchGetMemberEc2DeepInspectionStatusResponseDict",
+    "BatchUpdateMemberEc2DeepInspectionStatusResponse",
+    "BatchUpdateMemberEc2DeepInspectionStatusResponseDict",
+    "CancelFindingsReportResponse",
+    "CancelFindingsReportResponseDict",
+    "CancelSbomExportResponse",
+    "CancelSbomExportResponseDict",
+    "CisCheckAggregation",
+    "CisCheckAggregationDict",
+    "CisDateFilter",
+    "CisDateFilterDict",
+    "CisFindingStatusFilter",
+    "CisFindingStatusFilterDict",
+    "CisNumberFilter",
+    "CisNumberFilterDict",
+    "CisResultStatusFilter",
+    "CisResultStatusFilterDict",
+    "CisScan",
+    "CisScanConfiguration",
+    "CisScanConfigurationCreateRequest",
+    "CisScanConfigurationCreateRequestDict",
+    "CisScanConfigurationDict",
+    "CisScanConfigurationListRequest",
+    "CisScanConfigurationListRequestDict",
+    "CisScanConfigurationUpdateRequest",
+    "CisScanConfigurationUpdateRequestDict",
+    "CisScanDict",
+    "CisScanListRequest",
+    "CisScanListRequestDict",
+    "CisScanReportGetRequest",
+    "CisScanReportGetRequestDict",
+    "CisScanResultCheckListRequest",
+    "CisScanResultCheckListRequestDict",
+    "CisScanResultDetails",
+    "CisScanResultDetailsDict",
+    "CisScanResultDetailsFilterCriteria",
+    "CisScanResultDetailsFilterCriteriaDict",
+    "CisScanResultDetailsGetRequest",
+    "CisScanResultDetailsGetRequestDict",
+    "CisScanResultResourceListRequest",
+    "CisScanResultResourceListRequestDict",
+    "CisScanResultsAggregatedByChecksFilterCriteria",
+    "CisScanResultsAggregatedByChecksFilterCriteriaDict",
+    "CisScanResultsAggregatedByTargetResourceFilterCriteria",
+    "CisScanResultsAggregatedByTargetResourceFilterCriteriaDict",
+    "CisScanStatusFilter",
+    "CisScanStatusFilterDict",
+    "CisSecurityLevelFilter",
+    "CisSecurityLevelFilterDict",
+    "CisSessionMessage",
+    "CisSessionMessageDict",
+    "CisStringFilter",
+    "CisStringFilterDict",
+    "CisTargetResourceAggregation",
+    "CisTargetResourceAggregationDict",
+    "CisTargetStatusFilter",
+    "CisTargetStatusFilterDict",
+    "CisTargetStatusReasonFilter",
+    "CisTargetStatusReasonFilterDict",
+    "CisTargets",
+    "CisTargetsDict",
+    "CisaData",
+    "CisaDataDict",
+    "CissessionHealthSendRequest",
+    "CissessionHealthSendRequestDict",
+    "CissessionStartRequest",
+    "CissessionStartRequestDict",
+    "CissessionStopRequest",
+    "CissessionStopRequestDict",
+    "CissessionTelemetrySendRequest",
+    "CissessionTelemetrySendRequestDict",
+    "ClusterDetails",
+    "ClusterDetailsDict",
+    "ClusterForImageFilterCriteria",
+    "ClusterForImageFilterCriteriaDict",
+    "ClusterGetRequest",
+    "ClusterGetRequestDict",
+    "ClusterInformation",
+    "ClusterInformationDict",
+    "ClusterMetadata",
+    "ClusterMetadataDict",
+    "CodeFilePath",
+    "CodeFilePathDict",
+    "CodeLine",
+    "CodeLineDict",
+    "CodeRepositoryAggregation",
+    "CodeRepositoryAggregationDict",
+    "CodeRepositoryAggregationResponse",
+    "CodeRepositoryAggregationResponseDict",
+    "CodeRepositoryDetails",
+    "CodeRepositoryDetailsDict",
+    "CodeRepositoryMetadata",
+    "CodeRepositoryMetadataDict",
+    "CodeRepositoryOnDemandScan",
+    "CodeRepositoryOnDemandScanDict",
+    "CodeSecurityIntegrationSummary",
+    "CodeSecurityIntegrationSummaryDict",
+    "CodeSecurityResource",
+    "CodeSecurityResourceDict",
+    "CodeSecurityScanConfiguration",
+    "CodeSecurityScanConfigurationAssociationSummary",
+    "CodeSecurityScanConfigurationAssociationSummaryDict",
+    "CodeSecurityScanConfigurationDict",
+    "CodeSecurityScanConfigurationSummary",
+    "CodeSecurityScanConfigurationSummaryDict",
+    "CodeSnippetError",
+    "CodeSnippetErrorDict",
+    "CodeSnippetResult",
+    "CodeSnippetResultDict",
+    "CodeVulnerabilityDetails",
+    "CodeVulnerabilityDetailsDict",
+    "CodesecurityIntegrationCreateRequest",
+    "CodesecurityIntegrationCreateRequestDict",
+    "CodesecurityIntegrationDeleteRequest",
+    "CodesecurityIntegrationDeleteRequestDict",
+    "CodesecurityIntegrationGetRequest",
+    "CodesecurityIntegrationGetRequestDict",
+    "CodesecurityIntegrationUpdateRequest",
+    "CodesecurityIntegrationUpdateRequestDict",
+    "CodesecurityScanConfigurationAssociationsListRequest",
+    "CodesecurityScanConfigurationAssociationsListRequestDict",
+    "CodesecurityScanConfigurationBatchAssociateRequest",
+    "CodesecurityScanConfigurationBatchAssociateRequestDict",
+    "CodesecurityScanConfigurationBatchDisassociateRequest",
+    "CodesecurityScanConfigurationBatchDisassociateRequestDict",
+    "CodesecurityScanConfigurationCreateRequest",
+    "CodesecurityScanConfigurationCreateRequestDict",
+    "CodesecurityScanConfigurationDeleteRequest",
+    "CodesecurityScanConfigurationDeleteRequestDict",
+    "CodesecurityScanConfigurationGetRequest",
+    "CodesecurityScanConfigurationGetRequestDict",
+    "CodesecurityScanConfigurationUpdateRequest",
+    "CodesecurityScanConfigurationUpdateRequestDict",
+    "CodesecurityScanGetRequest",
+    "CodesecurityScanGetRequestDict",
+    "CodesecurityScanStartRequest",
+    "CodesecurityScanStartRequestDict",
+    "CodesnippetBatchgetRequest",
+    "CodesnippetBatchgetRequestDict",
+    "ComputePlatform",
+    "ComputePlatformDict",
+    "ConfigurationGetRequest",
+    "ConfigurationGetRequestDict",
+    "ConfigurationUpdateRequest",
+    "ConfigurationUpdateRequestDict",
+    "ConflictException",
+    "ConflictExceptionDict",
+    "ConflictExceptionError",
+    "ConflictExceptionErrorDict",
+    "Connector",
+    "ConnectorArnFilter",
+    "ConnectorArnFilterDict",
+    "ConnectorContainerImageScanConfiguration",
+    "ConnectorContainerImageScanConfigurationDict",
+    "ConnectorCreateRequest",
+    "ConnectorCreateRequestDict",
+    "ConnectorDeleteRequest",
+    "ConnectorDeleteRequestDict",
+    "ConnectorDict",
+    "ConnectorFilterCriteria",
+    "ConnectorFilterCriteriaDict",
+    "ConnectorHealth",
+    "ConnectorHealthDict",
+    "ConnectorListRequest",
+    "ConnectorListRequestDict",
+    "ConnectorScanConfiguration",
+    "ConnectorScanConfigurationDict",
+    "ConnectorScanConfigurationItem",
+    "ConnectorScanConfigurationItemDict",
+    "ConnectorTypeFilter",
+    "ConnectorTypeFilterDict",
+    "ConnectorUpdateRequest",
+    "ConnectorUpdateRequestDict",
+    "ConnectorscanconfigurationUpdateRequest",
+    "ConnectorscanconfigurationUpdateRequestDict",
+    "ConnectorscanconfigurationsListRequest",
+    "ConnectorscanconfigurationsListRequestDict",
+    "ContainerImageAggregation",
+    "ContainerImageAggregationDict",
+    "ContainerImageAggregationResponse",
+    "ContainerImageAggregationResponseDict",
+    "ContainerImageMetadata",
+    "ContainerImageMetadataDict",
+    "ContainerRegistryMetadata",
+    "ContainerRegistryMetadataDict",
+    "ContainerRepositoryMetadata",
+    "ContainerRepositoryMetadataDict",
+    "ContinuousIntegrationScanConfiguration",
+    "ContinuousIntegrationScanConfigurationDict",
+    "Counts",
+    "CountsDict",
+    "CoverageDateFilter",
+    "CoverageDateFilterDict",
+    "CoverageFilterCriteria",
+    "CoverageFilterCriteriaDict",
+    "CoverageListRequest",
+    "CoverageListRequestDict",
+    "CoverageMapFilter",
+    "CoverageMapFilterDict",
+    "CoverageNumberFilter",
+    "CoverageNumberFilterDict",
+    "CoverageStatisticsListRequest",
+    "CoverageStatisticsListRequestDict",
+    "CoverageStringFilter",
+    "CoverageStringFilterDict",
+    "CoveredResource",
+    "CoveredResourceDict",
+    "CreateAssessmentTargetRequest",
+    "CreateAssessmentTargetRequestDict",
+    "CreateAssessmentTargetResponse",
+    "CreateAssessmentTargetResponseDict",
+    "CreateAssessmentTemplateRequest",
+    "CreateAssessmentTemplateRequestDict",
+    "CreateAssessmentTemplateResponse",
+    "CreateAssessmentTemplateResponseDict",
+    "CreateCisScanConfigurationResponse",
+    "CreateCisScanConfigurationResponseDict",
+    "CreateCisTargets",
+    "CreateCisTargetsDict",
+    "CreateCodeSecurityIntegrationResponse",
+    "CreateCodeSecurityIntegrationResponseDict",
+    "CreateCodeSecurityScanConfigurationResponse",
+    "CreateCodeSecurityScanConfigurationResponseDict",
+    "CreateConnectorResponse",
+    "CreateConnectorResponseDict",
+    "CreateExclusionsPreviewRequest",
+    "CreateExclusionsPreviewRequestDict",
+    "CreateExclusionsPreviewResponse",
+    "CreateExclusionsPreviewResponseDict",
+    "CreateFilterResponse",
+    "CreateFilterResponseDict",
+    "CreateFindingsReportResponse",
+    "CreateFindingsReportResponseDict",
+    "CreateGitLabSelfManagedIntegrationDetail",
+    "CreateGitLabSelfManagedIntegrationDetailDict",
+    "CreateIntegrationDetail",
+    "CreateIntegrationDetailDict",
+    "CreateResourceGroupRequest",
+    "CreateResourceGroupRequestDict",
+    "CreateResourceGroupResponse",
+    "CreateResourceGroupResponseDict",
+    "CreateSbomExportResponse",
+    "CreateSbomExportResponseDict",
+    "Cvss2",
+    "Cvss2Dict",
+    "Cvss3",
+    "Cvss3Dict",
+    "Cvss4",
+    "Cvss4Dict",
+    "CvssScore",
+    "CvssScoreAdjustment",
+    "CvssScoreAdjustmentDict",
+    "CvssScoreDetails",
+    "CvssScoreDetailsDict",
+    "CvssScoreDict",
+    "DailySchedule",
+    "DailyScheduleDict",
+    "DateFilter",
+    "DateFilterDict",
+    "DelegatedAdmin",
+    "DelegatedAdminAccount",
+    "DelegatedAdminAccountDict",
+    "DelegatedAdminDict",
+    "DelegatedadminaccountsDisableRequest",
+    "DelegatedadminaccountsDisableRequestDict",
+    "DelegatedadminaccountsEnableRequest",
+    "DelegatedadminaccountsEnableRequestDict",
+    "DelegatedadminaccountsListRequest",
+    "DelegatedadminaccountsListRequestDict",
+    "DeleteAssessmentRunRequest",
+    "DeleteAssessmentRunRequestDict",
+    "DeleteAssessmentTargetRequest",
+    "DeleteAssessmentTargetRequestDict",
+    "DeleteAssessmentTemplateRequest",
+    "DeleteAssessmentTemplateRequestDict",
+    "DeleteCisScanConfigurationResponse",
+    "DeleteCisScanConfigurationResponseDict",
+    "DeleteCodeSecurityIntegrationResponse",
+    "DeleteCodeSecurityIntegrationResponseDict",
+    "DeleteCodeSecurityScanConfigurationResponse",
+    "DeleteCodeSecurityScanConfigurationResponseDict",
+    "DeleteFilterResponse",
+    "DeleteFilterResponseDict",
+    "DescribeAssessmentRunsRequest",
+    "DescribeAssessmentRunsRequestDict",
+    "DescribeAssessmentRunsResponse",
+    "DescribeAssessmentRunsResponseDict",
+    "DescribeAssessmentTargetsRequest",
+    "DescribeAssessmentTargetsRequestDict",
+    "DescribeAssessmentTargetsResponse",
+    "DescribeAssessmentTargetsResponseDict",
+    "DescribeAssessmentTemplatesRequest",
+    "DescribeAssessmentTemplatesRequestDict",
+    "DescribeAssessmentTemplatesResponse",
+    "DescribeAssessmentTemplatesResponseDict",
+    "DescribeCrossAccountAccessRoleResponse",
+    "DescribeCrossAccountAccessRoleResponseDict",
+    "DescribeExclusionsRequest",
+    "DescribeExclusionsRequestDict",
+    "DescribeExclusionsResponse",
+    "DescribeExclusionsResponseDict",
+    "DescribeFindingsRequest",
+    "DescribeFindingsRequestDict",
+    "DescribeFindingsResponse",
+    "DescribeFindingsResponseDict",
+    "DescribeOrganizationConfigurationResponse",
+    "DescribeOrganizationConfigurationResponseDict",
+    "DescribeResourceGroupsRequest",
+    "DescribeResourceGroupsRequestDict",
+    "DescribeResourceGroupsResponse",
+    "DescribeResourceGroupsResponseDict",
+    "DescribeRulesPackagesRequest",
+    "DescribeRulesPackagesRequestDict",
+    "DescribeRulesPackagesResponse",
+    "DescribeRulesPackagesResponseDict",
+    "Destination",
+    "DestinationDict",
+    "DisableDelegatedAdminAccountResponse",
+    "DisableDelegatedAdminAccountResponseDict",
+    "DisableRequest",
+    "DisableRequestDict",
+    "DisableResponse",
+    "DisableResponseDict",
+    "DisassociateConfigurationRequest",
+    "DisassociateConfigurationRequestDict",
+    "DisassociateMemberResponse",
+    "DisassociateMemberResponseDict",
+    "DurationRange",
+    "DurationRangeDict",
+    "Ec2Configuration",
+    "Ec2ConfigurationDict",
+    "Ec2ConfigurationState",
+    "Ec2ConfigurationStateDict",
+    "Ec2DeepinspectionconfigurationOrgUpdateRequest",
+    "Ec2DeepinspectionconfigurationOrgUpdateRequestDict",
+    "Ec2DeepinspectionconfigurationUpdateRequest",
+    "Ec2DeepinspectionconfigurationUpdateRequestDict",
+    "Ec2DeepinspectionstatusMemberBatchGetRequest",
+    "Ec2DeepinspectionstatusMemberBatchGetRequestDict",
+    "Ec2DeepinspectionstatusMemberBatchUpdateRequest",
+    "Ec2DeepinspectionstatusMemberBatchUpdateRequestDict",
+    "Ec2InstanceAggregation",
+    "Ec2InstanceAggregationDict",
+    "Ec2InstanceAggregationResponse",
+    "Ec2InstanceAggregationResponseDict",
+    "Ec2Metadata",
+    "Ec2MetadataDict",
+    "Ec2ScanModeState",
+    "Ec2ScanModeStateDict",
+    "EcrConfiguration",
+    "EcrConfigurationDict",
+    "EcrConfigurationState",
+    "EcrConfigurationStateDict",
+    "EcrContainerImageMetadata",
+    "EcrContainerImageMetadataDict",
+    "EcrRepositoryMetadata",
+    "EcrRepositoryMetadataDict",
+    "EcrRescanDurationState",
+    "EcrRescanDurationStateDict",
+    "EnableDelegatedAdminAccountResponse",
+    "EnableDelegatedAdminAccountResponseDict",
+    "EnableRequest",
+    "EnableRequestDict",
+    "EnableResponse",
+    "EnableResponseDict",
+    "EncryptionkeyResetRequest",
+    "EncryptionkeyResetRequestDict",
+    "EncryptionkeyUpdateRequest",
+    "EncryptionkeyUpdateRequestDict",
+    "Epss",
+    "EpssDetails",
+    "EpssDetailsDict",
+    "EpssDict",
+    "EventSubscription",
+    "EventSubscriptionDict",
+    "Evidence",
+    "EvidenceDict",
+    "Exclusion",
+    "ExclusionDict",
+    "ExclusionPreview",
+    "ExclusionPreviewDict",
+    "ExploitObserved",
+    "ExploitObservedDict",
+    "ExploitabilityDetails",
+    "ExploitabilityDetailsDict",
+    "FailedAccount",
+    "FailedAccountDict",
+    "FailedAssociationResult",
+    "FailedAssociationResultDict",
+    "FailedItemDetails",
+    "FailedItemDetailsDict",
+    "FailedMemberAccountEc2DeepInspectionStatusState",
+    "FailedMemberAccountEc2DeepInspectionStatusStateDict",
+    "Filter",
+    "FilterCriteria",
+    "FilterCriteriaDict",
+    "FilterDict",
+    "FiltersCreateRequest",
+    "FiltersCreateRequestDict",
+    "FiltersDeleteRequest",
+    "FiltersDeleteRequestDict",
+    "FiltersListRequest",
+    "FiltersListRequestDict",
+    "FiltersUpdateRequest",
+    "FiltersUpdateRequestDict",
+    "Finding",
+    "FindingDetail",
+    "FindingDetailDict",
+    "FindingDetailsError",
+    "FindingDetailsErrorDict",
+    "FindingDict",
+    "FindingFilter",
+    "FindingFilterDict",
+    "FindingTypeAggregation",
+    "FindingTypeAggregationDict",
+    "FindingTypeAggregationResponse",
+    "FindingTypeAggregationResponseDict",
+    "FindingsAggregationListRequest",
+    "FindingsAggregationListRequestDict",
+    "FindingsDetailsBatchGetRequest",
+    "FindingsDetailsBatchGetRequestDict",
+    "FindingsListRequest",
+    "FindingsListRequestDict",
+    "FreeTrialAccountInfo",
+    "FreeTrialAccountInfoDict",
+    "FreeTrialInfo",
+    "FreeTrialInfoDict",
+    "FreeTrialInfoError",
+    "FreeTrialInfoErrorDict",
+    "FreetrialinfoBatchgetRequest",
+    "FreetrialinfoBatchgetRequestDict",
+    "GetAssessmentReportRequest",
+    "GetAssessmentReportRequestDict",
+    "GetAssessmentReportResponse",
+    "GetAssessmentReportResponseDict",
+    "GetCisScanReportResponse",
+    "GetCisScanReportResponseDict",
+    "GetCisScanResultDetailsResponse",
+    "GetCisScanResultDetailsResponseDict",
+    "GetClustersForImageResponse",
+    "GetClustersForImageResponseDict",
+    "GetCodeSecurityIntegrationResponse",
+    "GetCodeSecurityIntegrationResponseDict",
+    "GetCodeSecurityScanConfigurationResponse",
+    "GetCodeSecurityScanConfigurationResponseDict",
+    "GetCodeSecurityScanResponse",
+    "GetCodeSecurityScanResponseDict",
+    "GetConfigurationResponse",
+    "GetConfigurationResponseDict",
+    "GetDelegatedAdminAccountResponse",
+    "GetDelegatedAdminAccountResponseDict",
+    "GetEc2DeepInspectionConfigurationResponse",
+    "GetEc2DeepInspectionConfigurationResponseDict",
+    "GetEncryptionKeyResponse",
+    "GetEncryptionKeyResponseDict",
+    "GetExclusionsPreviewRequest",
+    "GetExclusionsPreviewRequestDict",
+    "GetExclusionsPreviewResponse",
+    "GetExclusionsPreviewResponseDict",
+    "GetFindingsReportStatusResponse",
+    "GetFindingsReportStatusResponseDict",
+    "GetMemberResponse",
+    "GetMemberResponseDict",
+    "GetOnDemandScanStatusResponse",
+    "GetOnDemandScanStatusResponseDict",
+    "GetSbomExportResponse",
+    "GetSbomExportResponseDict",
+    "GetTelemetryMetadataRequest",
+    "GetTelemetryMetadataRequestDict",
+    "GetTelemetryMetadataResponse",
+    "GetTelemetryMetadataResponseDict",
+    "Image",
+    "ImageDict",
+    "ImageLayerAggregation",
+    "ImageLayerAggregationDict",
+    "ImageLayerAggregationResponse",
+    "ImageLayerAggregationResponseDict",
+    "InspectorAccessDeniedException",
+    "InspectorAccessDeniedExceptionDict",
+    "InspectorAccessDeniedExceptionError",
+    "InspectorAccessDeniedExceptionErrorDict",
+    "InspectorFinding",
+    "InspectorFindingDict",
+    "InspectorListFindingsResponse",
+    "InspectorListFindingsResponseDict",
+    "InspectorListTagsForResourceResponse",
+    "InspectorListTagsForResourceResponseDict",
+    "InspectorScanInternalServerException",
+    "InspectorScanInternalServerExceptionDict",
+    "InspectorScanInternalServerExceptionError",
+    "InspectorScanInternalServerExceptionErrorDict",
+    "InspectorScanValidationException",
+    "InspectorScanValidationExceptionDict",
+    "InspectorScanValidationExceptionError",
+    "InspectorScanValidationExceptionErrorDict",
+    "InspectorScoreDetails",
+    "InspectorScoreDetailsDict",
+    "InspectorServiceAttributes",
+    "InspectorServiceAttributesDict",
+    "InternalException",
+    "InternalExceptionDict",
+    "InternalExceptionError",
+    "InternalExceptionErrorDict",
+    "InternalServerException",
+    "InternalServerExceptionDict",
+    "InternalServerExceptionError",
+    "InternalServerExceptionErrorDict",
+    "InvalidCrossAccountRoleException",
+    "InvalidCrossAccountRoleExceptionDict",
+    "InvalidCrossAccountRoleExceptionError",
+    "InvalidCrossAccountRoleExceptionErrorDict",
+    "InvalidInputException",
+    "InvalidInputExceptionDict",
+    "InvalidInputExceptionError",
+    "InvalidInputExceptionErrorDict",
+    "LambdaFunctionAggregation",
+    "LambdaFunctionAggregationDict",
+    "LambdaFunctionAggregationResponse",
+    "LambdaFunctionAggregationResponseDict",
+    "LambdaFunctionMetadata",
+    "LambdaFunctionMetadataDict",
+    "LambdaLayerAggregation",
+    "LambdaLayerAggregationDict",
+    "LambdaLayerAggregationResponse",
+    "LambdaLayerAggregationResponseDict",
+    "LambdaVpcConfig",
+    "LambdaVpcConfigDict",
+    "ListAccountPermissionsResponse",
+    "ListAccountPermissionsResponseDict",
+    "ListAssessmentRunAgentsRequest",
+    "ListAssessmentRunAgentsRequestDict",
+    "ListAssessmentRunAgentsResponse",
+    "ListAssessmentRunAgentsResponseDict",
+    "ListAssessmentRunsRequest",
+    "ListAssessmentRunsRequestDict",
+    "ListAssessmentRunsResponse",
+    "ListAssessmentRunsResponseDict",
+    "ListAssessmentTargetsRequest",
+    "ListAssessmentTargetsRequestDict",
+    "ListAssessmentTargetsResponse",
+    "ListAssessmentTargetsResponseDict",
+    "ListAssessmentTemplatesRequest",
+    "ListAssessmentTemplatesRequestDict",
+    "ListAssessmentTemplatesResponse",
+    "ListAssessmentTemplatesResponseDict",
+    "ListCisScanConfigurationsFilterCriteria",
+    "ListCisScanConfigurationsFilterCriteriaDict",
+    "ListCisScanConfigurationsResponse",
+    "ListCisScanConfigurationsResponseDict",
+    "ListCisScanResultsAggregatedByChecksResponse",
+    "ListCisScanResultsAggregatedByChecksResponseDict",
+    "ListCisScanResultsAggregatedByTargetResourceResponse",
+    "ListCisScanResultsAggregatedByTargetResourceResponseDict",
+    "ListCisScansFilterCriteria",
+    "ListCisScansFilterCriteriaDict",
+    "ListCisScansResponse",
+    "ListCisScansResponseDict",
+    "ListCodeSecurityIntegrationsResponse",
+    "ListCodeSecurityIntegrationsResponseDict",
+    "ListCodeSecurityScanConfigurationAssociationsResponse",
+    "ListCodeSecurityScanConfigurationAssociationsResponseDict",
+    "ListCodeSecurityScanConfigurationsResponse",
+    "ListCodeSecurityScanConfigurationsResponseDict",
+    "ListConnectorScanConfigurationsResponse",
+    "ListConnectorScanConfigurationsResponseDict",
+    "ListConnectorsResponse",
+    "ListConnectorsResponseDict",
+    "ListCoverageResponse",
+    "ListCoverageResponseDict",
+    "ListCoverageStatisticsResponse",
+    "ListCoverageStatisticsResponseDict",
+    "ListDelegatedAdminAccountsResponse",
+    "ListDelegatedAdminAccountsResponseDict",
+    "ListEventSubscriptionsRequest",
+    "ListEventSubscriptionsRequestDict",
+    "ListEventSubscriptionsResponse",
+    "ListEventSubscriptionsResponseDict",
+    "ListExclusionsRequest",
+    "ListExclusionsRequestDict",
+    "ListExclusionsResponse",
+    "ListExclusionsResponseDict",
+    "ListFiltersResponse",
+    "ListFiltersResponseDict",
+    "ListFindingAggregationsResponse",
+    "ListFindingAggregationsResponseDict",
+    "ListFindingsRequest",
+    "ListFindingsRequestDict",
+    "ListFindingsResponse",
+    "ListFindingsResponseDict",
+    "ListMembersResponse",
+    "ListMembersResponseDict",
+    "ListOnDemandScansResponse",
+    "ListOnDemandScansResponseDict",
+    "ListRulesPackagesRequest",
+    "ListRulesPackagesRequestDict",
+    "ListRulesPackagesResponse",
+    "ListRulesPackagesResponseDict",
+    "ListTagsForResourceRequest",
+    "ListTagsForResourceRequestDict",
+    "ListTagsForResourceResponse",
+    "ListTagsForResourceResponseDict",
+    "ListUsageTotalsResponse",
+    "ListUsageTotalsResponseDict",
+    "MachineImageDetails",
+    "MachineImageDetailsDict",
+    "MachineImageMetadata",
+    "MachineImageMetadataDict",
+    "MapFilter",
+    "MapFilterDict",
+    "Member",
+    "MemberAccountEc2DeepInspectionStatus",
+    "MemberAccountEc2DeepInspectionStatusDict",
+    "MemberAccountEc2DeepInspectionStatusState",
+    "MemberAccountEc2DeepInspectionStatusStateDict",
+    "MemberDict",
+    "MembersAssociateRequest",
+    "MembersAssociateRequestDict",
+    "MembersDisassociateRequest",
+    "MembersDisassociateRequestDict",
+    "MembersGetRequest",
+    "MembersGetRequestDict",
+    "MembersListRequest",
+    "MembersListRequestDict",
+    "MonthlySchedule",
+    "MonthlyScheduleDict",
+    "NetworkInterface",
+    "NetworkInterfaceDict",
+    "NetworkPath",
+    "NetworkPathDict",
+    "NetworkReachabilityDetails",
+    "NetworkReachabilityDetailsDict",
+    "NumberFilter",
+    "NumberFilterDict",
+    "OnDemandScan",
+    "OnDemandScanDict",
+    "OndemandScanRequest",
+    "OndemandScanRequestDict",
+    "OndemandScanStatusRequest",
+    "OndemandScanStatusRequestDict",
+    "OndemandScansRequest",
+    "OndemandScansRequestDict",
+    "PackageAggregation",
+    "PackageAggregationDict",
+    "PackageAggregationResponse",
+    "PackageAggregationResponseDict",
+    "PackageFilter",
+    "PackageFilterDict",
+    "PackageVulnerabilityDetails",
+    "PackageVulnerabilityDetailsDict",
+    "PeriodicScanConfiguration",
+    "PeriodicScanConfigurationDict",
+    "Permission",
+    "PermissionDict",
+    "PortRange",
+    "PortRangeDict",
+    "PortRangeFilter",
+    "PortRangeFilterDict",
+    "PreviewAgentsRequest",
+    "PreviewAgentsRequestDict",
+    "PreviewAgentsResponse",
+    "PreviewAgentsResponseDict",
+    "PrivateIp",
+    "PrivateIpDict",
+    "ProjectCodeSecurityScanConfiguration",
+    "ProjectCodeSecurityScanConfigurationDict",
+    "ProjectContinuousIntegrationScanConfiguration",
+    "ProjectContinuousIntegrationScanConfigurationDict",
+    "ProjectPeriodicScanConfiguration",
+    "ProjectPeriodicScanConfigurationDict",
+    "ProviderDetailCreate",
+    "ProviderDetailCreateDict",
+    "ProviderDetailUpdate",
+    "ProviderDetailUpdateDict",
+    "ProviderFilter",
+    "ProviderFilterDict",
+    "Recommendation",
+    "RecommendationDict",
+    "RegisterCrossAccountAccessRoleRequest",
+    "RegisterCrossAccountAccessRoleRequestDict",
+    "Remediation",
+    "RemediationDict",
+    "RemoveAttributesFromFindingsRequest",
+    "RemoveAttributesFromFindingsRequestDict",
+    "RemoveAttributesFromFindingsResponse",
+    "RemoveAttributesFromFindingsResponseDict",
+    "ReportingCancelRequest",
+    "ReportingCancelRequestDict",
+    "ReportingCreateRequest",
+    "ReportingCreateRequestDict",
+    "ReportingStatusGetRequest",
+    "ReportingStatusGetRequestDict",
+    "RepositoryAggregation",
+    "RepositoryAggregationDict",
+    "RepositoryAggregationResponse",
+    "RepositoryAggregationResponseDict",
+    "Resource",
+    "ResourceDetails",
+    "ResourceDetailsDict",
+    "ResourceDict",
+    "ResourceFilterCriteria",
+    "ResourceFilterCriteriaDict",
+    "ResourceGroup",
+    "ResourceGroupDict",
+    "ResourceGroupTag",
+    "ResourceGroupTagDict",
+    "ResourceMapFilter",
+    "ResourceMapFilterDict",
+    "ResourceNotFoundException",
+    "ResourceNotFoundExceptionDict",
+    "ResourceNotFoundExceptionError",
+    "ResourceNotFoundExceptionErrorDict",
+    "ResourceScanMetadata",
+    "ResourceScanMetadataDict",
+    "ResourceState",
+    "ResourceStateDict",
+    "ResourceStatus",
+    "ResourceStatusDict",
+    "ResourceStringFilter",
+    "ResourceStringFilterDict",
+    "RulesPackage",
+    "RulesPackageDict",
+    "SbomexportCancelRequest",
+    "SbomexportCancelRequestDict",
+    "SbomexportCreateRequest",
+    "SbomexportCreateRequestDict",
+    "SbomexportGetRequest",
+    "SbomexportGetRequestDict",
+    "ScanSbomRequest",
+    "ScanSbomRequestDict",
+    "ScanSbomResponse",
+    "ScanSbomResponseDict",
+    "ScanStatus",
+    "ScanStatusDict",
+    "Schedule",
+    "ScheduleDict",
+    "Scope",
+    "ScopeConfiguration",
+    "ScopeConfigurationDict",
+    "ScopeConfigurationInput",
+    "ScopeConfigurationInputDict",
+    "ScopeDict",
+    "ScopeSettings",
+    "ScopeSettingsDict",
+    "SearchVulnerabilitiesFilterCriteria",
+    "SearchVulnerabilitiesFilterCriteriaDict",
+    "SearchVulnerabilitiesResponse",
+    "SearchVulnerabilitiesResponseDict",
+    "SecurityGroup",
+    "SecurityGroupDict",
+    "ServerlessFunction",
+    "ServerlessFunctionAggregation",
+    "ServerlessFunctionAggregationDict",
+    "ServerlessFunctionAggregationResponse",
+    "ServerlessFunctionAggregationResponseDict",
+    "ServerlessFunctionDict",
+    "ServerlessFunctionMetadata",
+    "ServerlessFunctionMetadataDict",
+    "ServiceQuotaExceededException",
+    "ServiceQuotaExceededExceptionDict",
+    "ServiceQuotaExceededExceptionError",
+    "ServiceQuotaExceededExceptionErrorDict",
+    "ServiceTemporarilyUnavailableException",
+    "ServiceTemporarilyUnavailableExceptionDict",
+    "ServiceTemporarilyUnavailableExceptionError",
+    "ServiceTemporarilyUnavailableExceptionErrorDict",
+    "SetTagsForResourceRequest",
+    "SetTagsForResourceRequestDict",
+    "SeverityCounts",
+    "SeverityCountsDict",
+    "SortCriteria",
+    "SortCriteriaDict",
+    "StartAssessmentRunRequest",
+    "StartAssessmentRunRequestDict",
+    "StartAssessmentRunResponse",
+    "StartAssessmentRunResponseDict",
+    "StartCisSessionMessage",
+    "StartCisSessionMessageDict",
+    "StartCodeSecurityScanResponse",
+    "StartCodeSecurityScanResponseDict",
+    "StartOnDemandScanResponse",
+    "StartOnDemandScanResponseDict",
+    "StateInspector2StatusApi",
+    "StateInspector2StatusApiDict",
+    "StatusBatchGetRequest",
+    "StatusBatchGetRequestDict",
+    "StatusCounts",
+    "StatusCountsDict",
+    "Step",
+    "StepDict",
+    "StopAssessmentRunRequest",
+    "StopAssessmentRunRequestDict",
+    "StopCisMessageProgress",
+    "StopCisMessageProgressDict",
+    "StopCisSessionMessage",
+    "StopCisSessionMessageDict",
+    "StringFilter",
+    "StringFilterDict",
+    "SubscribeToEventRequest",
+    "SubscribeToEventRequestDict",
+    "Subscription",
+    "SubscriptionDict",
+    "SuccessfulAssociationResult",
+    "SuccessfulAssociationResultDict",
+    "SuggestedFix",
+    "SuggestedFixDict",
+    "TagFilter",
+    "TagFilterDict",
+    "TagModel",
+    "TagModelDict",
+    "TagsRequest",
+    "TagsRequestDict",
+    "TelemetryMetadata",
+    "TelemetryMetadataDict",
+    "ThrottlingException",
+    "ThrottlingExceptionDict",
+    "ThrottlingExceptionError",
+    "ThrottlingExceptionErrorDict",
+    "Time",
+    "TimeDict",
+    "TimestampRange",
+    "TimestampRangeDict",
+    "TitleAggregation",
+    "TitleAggregationDict",
+    "TitleAggregationResponse",
+    "TitleAggregationResponseDict",
+    "UnsubscribeFromEventRequest",
+    "UnsubscribeFromEventRequestDict",
+    "UpdateAssessmentTargetRequest",
+    "UpdateAssessmentTargetRequestDict",
+    "UpdateCisScanConfigurationResponse",
+    "UpdateCisScanConfigurationResponseDict",
+    "UpdateCisTargets",
+    "UpdateCisTargetsDict",
+    "UpdateCodeSecurityIntegrationResponse",
+    "UpdateCodeSecurityIntegrationResponseDict",
+    "UpdateCodeSecurityScanConfigurationResponse",
+    "UpdateCodeSecurityScanConfigurationResponseDict",
+    "UpdateConfigurationInheritance",
+    "UpdateConfigurationInheritanceDict",
+    "UpdateConnectorResponse",
+    "UpdateConnectorResponseDict",
+    "UpdateEc2DeepInspectionConfigurationResponse",
+    "UpdateEc2DeepInspectionConfigurationResponseDict",
+    "UpdateFilterResponse",
+    "UpdateFilterResponseDict",
+    "UpdateGitHubIntegrationDetail",
+    "UpdateGitHubIntegrationDetailDict",
+    "UpdateGitLabSelfManagedIntegrationDetail",
+    "UpdateGitLabSelfManagedIntegrationDetailDict",
+    "UpdateIntegrationDetails",
+    "UpdateIntegrationDetailsDict",
+    "UpdateOrganizationConfigurationResponse",
+    "UpdateOrganizationConfigurationResponseDict",
+    "Usage",
+    "UsageDict",
+    "UsageListRequest",
+    "UsageListRequestDict",
+    "UsageTotal",
+    "UsageTotalDict",
+    "ValidationException",
+    "ValidationExceptionDict",
+    "ValidationExceptionError",
+    "ValidationExceptionErrorDict",
+    "ValidationExceptionField",
+    "ValidationExceptionFieldDict",
+    "Vm",
+    "VmDict",
+    "VmInstanceAggregation",
+    "VmInstanceAggregationDict",
+    "VmInstanceAggregationResponse",
+    "VmInstanceAggregationResponseDict",
+    "VmInstanceMetadata",
+    "VmInstanceMetadataDict",
+    "VmScannerState",
+    "VmScannerStateDict",
+    "VulnerabilitiesSearchRequest",
+    "VulnerabilitiesSearchRequestDict",
+    "Vulnerability",
+    "VulnerabilityDict",
+    "VulnerablePackage",
+    "VulnerablePackageDict",
+    "WeeklySchedule",
+    "WeeklyScheduleDict",
+]
